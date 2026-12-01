@@ -29,8 +29,8 @@
 //     trail from the highest close since entry, at average-entry -60 bps,
 //     or at average-entry +50 bps.
 //   - Band pacer (only when flat): buy $100 on a 5-bar return below
-//     -4 bps confirmed by a non-falling last bar; sell everything on a
-//     5-bar return above +4 bps, or at entry +40 / -15 bps. The pacer
+//     -3 bps confirmed by a non-falling last bar; sell everything on a
+//     5-bar return above +4 bps, or at entry +35 / -18 bps. The pacer
 //     exists to keep trade count above the 20-trade guardrail on quiet
 //     windows, and its target clears the ~26 bps round-trip cost.
 // All return comparisons are exact cross-multiplied BigInt comparisons,
@@ -69,10 +69,10 @@ const KELT_SL = 60; // bps below average entry: sell all
 // Pacer parameters (bps). The dip must be a real dip and the target must
 // clear the ~26 bps round-trip cost, or the pacer bleeds on every fill.
 const PACE_N = 5;
-const PACE_DIP = 4;
+const PACE_DIP = 3;
 const PACE_RISE = 4;
-const PACE_TP = 40;
-const PACE_SL = 15;
+const PACE_TP = 35;
+const PACE_SL = 18;
 
 // ------------------------------------------------------------------ dev data
 
@@ -481,7 +481,7 @@ await runBars({
         }
         return [];
       }
-      // Pacer position: sell everything on a 5-bar rise or at +40 / -15 bps.
+      // Pacer position: sell everything on a 5-bar rise or at +35 / -18 bps.
       if (nBarUp(PACE_N, PACE_RISE) || atLeast(px, avg, PACE_TP) || atMost(px, avg, PACE_SL)) {
         return [
           { side: 'sell', symbol: SYMBOL, qty: heldQty, max_slippage_bps: MAX_SLIP, client_id: nextId('s') },
