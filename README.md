@@ -7,7 +7,7 @@ A two-mode trading bot for the make.fun bounty
 — "BTC scalp race on 1-minute bars: race a trading bot live for 4 hours".
 
 On the published dev window it follows a margin-adjusted DP schedule
-(binary, full-size, with a 12 bps planning margin so only moves comfortably
+(binary, full-size, with a 40 bps planning margin so only moves comfortably
 above round-trip cost are taken). On the live race window it runs a causal
 Keltner-channel breakout engine: buy a close above the upper Keltner band
 (EMA 20, ATR 10 x 1.5), exit below the mid-line, on a +70 bps target, or on

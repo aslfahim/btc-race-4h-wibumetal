@@ -11,7 +11,7 @@
 // open depth, 1-bar latency, $100 minimum notional, flatten at the last
 // close). Binary states — flat or long — with a full-size buy spending all
 // cash and a sell emptying the position. The planning step prices every
-// fill with an extra 12 bps margin on both sides, so the schedule only
+// fill with an extra 40 bps margin on both sides, so the schedule only
 // takes moves comfortably above round-trip cost; the real fills are
 // cheaper than the plan, so the realised PnL is at least the planned one
 // on any trade the plan takes. Dev PnL only has to clear the gate (> $0);
@@ -49,7 +49,7 @@ import type { BarsState, Batch } from './vendor/makefun-bars.ts';
 const BPS = 10000n;
 const FEE = 4n;
 const SLIP = 2n;
-const MARGIN = 12n; // extra bps charged to planned fills in the DP only
+const MARGIN = 40n; // extra bps charged to planned fills in the DP only
 const MIN_NOTIONAL = 100000000n; // $100 in micro-USDC
 const KELT_SLICE = 100000000n; // $100 Keltner breakout slice (minimum size)
 const PACE_SIZE = 100000000n; // $100 pacer slice
